@@ -19,22 +19,22 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.80.0",
-    "@aws-sdk/client-s3": "^3.1014.0",
-    "@aws-sdk/s3-request-presigner": "^3.1014.0",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/s3-request-presigner": "^3.1197.0",
     "@trip/db": "workspace:*",
     "@trip/shared": "workspace:*",
-    "@trpc/server": "^11.1.0",
-    "date-fns": "^4.1.0",
-    "drizzle-orm": "^0.41.0",
+    "@trpc/server": "^11.37.2",
+    "date-fns": "^4.4.0",
+    "drizzle-orm": "^0.45.4",
     "googleapis": "^171.4.0",
     "imapflow": "^1.2.16",
     "ioredis": "^5.10.1",
-    "mailparser": "^3.9.4",
+    "mailparser": "^3.15.9",
     "zod": "^3.24.2"
   },
   "devDependencies": {
     "@trip/config": "workspace:*",
-    "@types/mailparser": "^3.4.6",
+    "@types/mailparser": "^3.10.0",
     "typescript": "^5.8.2"
   }
 }
