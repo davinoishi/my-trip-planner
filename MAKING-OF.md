@@ -81,3 +81,30 @@ my-trip-planner-app:latest`, then `docker compose up -d --no-build --no-deps app
   is frozen at whatever version it's on.
 - Watchtower can't update this app either, because the image is built locally. It logs that as
   "Unable to update" but still counts it under `Failed=0`.
+
+## Session 3 — 26 Dec 2026: the four old Dependabot pull requests
+
+**Closed.** #15 was the types for Node 25 while the app runs Node 22. #14 was the lint configuration for Next 16 while the app runs Next 15.
+#13, TypeScript 6, was tested first: the build fails (`baseUrl` deprecated, no type declaration for `./globals.css`).
+Dependabot no longer proposes major versions.
+
+**#20, from August, was rebuilt by Dependabot and came back as #28:** 27 updates, among them Next 15.5.31, better-auth 1.7.31 and
+drizzle-orm 0.45.4. Tested on pi5-ai2 beside `main`, each with its own throwaway Postgres and Redis:
+
+| | main | #28 |
+|---|---|---|
+| build | ok | ok |
+| `pnpm audit --prod` | 118 (7 critical) | 47 (1 critical) |
+| signed-out pages go to `/login` | yes | yes |
+| Google sign-in builds its address | yes | yes |
+| session with a good cookie, trips list | 200 | 200 |
+| session with a forged signature, trips list | 401 | 401 |
+
+The critical one that is left is `mongodb`, an optional part of better-auth that this app does not use. better-auth 1.7 needs no
+database change: every field it expects is in our four tables.
+
+**Went wrong on the way.** The first builds, `main` too, died with "JavaScript heap out of memory": Node's default limit on the Pi. With
+`--max-old-space-size=3600` they pass. `tsc` in `packages/db` and `packages/shared` fails on `main` as well
+(`@trip/config/typescript/base.json` not found), so only the web app's type check says anything.
+
+**Not tested:** a real Google login, Gmail import, uploads, the map. Not merged and not deployed when this was written.

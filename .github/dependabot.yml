@@ -12,6 +12,9 @@ updates:
           - "minor"
           - "patch"
     ignore:
+      # Majors need a person: TypeScript 6 broke the build (PR #13).
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
       # Next.js major upgrades need manual review and testing
       - dependency-name: "next"
         update-types: ["version-update:semver-major"]
