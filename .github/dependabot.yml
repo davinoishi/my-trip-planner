@@ -30,3 +30,7 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # Node 26 instead of 22 is a decision, not an update (PR #30).
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

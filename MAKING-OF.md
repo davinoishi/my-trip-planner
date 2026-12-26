@@ -108,3 +108,14 @@ database change: every field it expects is in our four tables.
 (`@trip/config/typescript/base.json` not found), so only the web app's type check says anything.
 
 **Not tested:** a real Google login, Gmail import, uploads, the map. Not merged and not deployed when this was written.
+
+**Merged (#28, #29) and live since 15:26 MST.** Rebuilt on Pi5-RGB after a database dump, old image kept as `my-trip-planner-app:pre-dec26`.
+Six addresses and the Google sign-in address answer the same before and after. The database holds 2 users and no trips.
+
+### Later, 26 Dec: the rest, and Node 22.24.0
+
+Dependabot answered the merge at once with #30 (Node 26), #31 (zod 4) and #32 (7 small updates). #32 is in this change, with Node 22.23.4 → 22.24.0,
+the security release of 7 December that this app still missed. #30 and #31 are major versions: closed, and Docker images now skip majors as well.
+
+Same test as before, same results; `pnpm audit --prod` goes from 47 to 19. The Anthropic SDK jumps from 0.80 to 0.137 and `imapflow` from 1.2 to 1.7.
+Types and build pass, but no booking mail was read with them. `eslint` can't run here, on `main` either as far as seen: it asks for a new-style configuration file.
