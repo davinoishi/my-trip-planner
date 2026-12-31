@@ -119,3 +119,23 @@ the security release of 7 December that this app still missed. #30 and #31 are m
 
 Same test as before, same results; `pnpm audit --prod` goes from 47 to 19. The Anthropic SDK jumps from 0.80 to 0.137 and `imapflow` from 1.2 to 1.7.
 Types and build pass, but no booking mail was read with them. `eslint` can't run here, on `main` either as far as seen: it asks for a new-style configuration file.
+
+## Session 5 — 31 Dec 2026: first tests, and a date bug (T-443)
+
+The root `test` script runs `turbo run test`, but no package has tests, and neither turbo nor pnpm is on
+AI-Workers. Most modules import packages (zod, drizzle, ioredis, date-fns, the Anthropic SDK). Two import
+nothing, and Node 24 runs them directly: `packages/api/src/lib/file-signature.ts` (the upload check in
+`apps/web/src/app/api/upload/route.ts:116`) and `packages/shared/src/utils/dates.ts`.
+
+`tests/smoke.test.mts`, run by `node --run test:smoke` (`test` left as it was): real PDF, JPEG, PNG, WebP and
+HEIC headers accepted; HTML claiming to be a PDF, a PDF claiming to be a PNG, 3 bytes, a WAVE RIFF as WebP, an
+mp42 ftyp as HEIC and an unknown type refused; `daysBetween` and `tripDayDate` over a month end on UTC.
+3 pass. Negative: a copy whose PDF check only looks at the first byte: 1 failure, the refusal test.
+
+**Found:** `tripDayDate` adds days in local time and then reads the UTC date, so with the server in a
+daylight-saving zone it repeats a day after the spring change. `TZ=America/Los_Angeles`: trip from 2025-03-08,
+days 0–3 → 03-08, 03-09, 03-09, 03-10 (UTC and Asia/Tokyo correct). Nothing calls it (grep over apps/ and
+packages/) and the server presumably runs in UTC, so it's recorded as a `todo` test, which reports without
+failing. Fix when something starts using it: add days to the UTC date (`setUTCDate`).
+
+Session 4's uncommitted MAKING-OF change (29 Dec) was there before and left alone. Nothing committed or pushed.
